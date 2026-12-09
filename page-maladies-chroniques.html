@@ -356,6 +356,8 @@
         }
         
         .timeline-highlight {
+            display: inline-block;
+            white-space: nowrap;
             background: linear-gradient(45deg, #4caf50, #45a049);
             color: white;
             padding: 4px 10px;
@@ -1055,6 +1057,11 @@
         @media (max-width: 480px) {
             .nav-logo {
                 font-size: 1em;
+            }
+            
+            .timeline-highlight {
+                font-size: 0.8em;
+                padding: 3px 8px;
             }
             
             .hero-chronic h1 {
