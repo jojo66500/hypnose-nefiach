@@ -284,6 +284,10 @@
             background: white;
             border-top: 1px solid rgba(95, 158, 160, 0.1);
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-height: calc(100vh - 70px);
+            max-height: calc(100dvh - 70px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
         
         .mobile-menu.active {
@@ -1512,6 +1516,9 @@
             <div class="mobile-menu" id="mobileMenu">
                 <div class="mobile-nav-item">
                     <a href="index.html" class="mobile-nav-link">Accueil</a>
+                </div>
+                <div class="mobile-nav-item">
+                    <a href="blog/blog-index.html" class="mobile-nav-link">📚 Blog — Tous les articles</a>
                 </div>
                 <div class="mobile-nav-item">
                     <a href="#" class="mobile-nav-link">Hypnose Anxiété</a>
