@@ -48,9 +48,12 @@
     }
     </script>
     
-    <!-- Calendly -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Cal.com Integration -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === "init") { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "hypnosejoffrey", { origin: "https://cal.com" });
+      Cal.ns.hypnosejoffrey("ui", { layout: "month_view" });
+    </script>
     
     <style>
         :root {
@@ -1161,7 +1164,7 @@
                     <a href="../index.html" class="nav-link">Accueil</a>
                     <a href="blog-index.html" class="nav-link">Blog</a>
                     <a href="../index.html#contact" class="nav-link">Contact</a>
-                    <button class="nav-cta" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/decouverte-maladie-chronique'});return false;">
+                    <button class="nav-cta" data-cal-namespace="hypnosejoffrey" data-cal-link="hypnosejoffrey/decouverte-maladie-chronique">
                         Prendre RDV
                     </button>
                 </div>
@@ -1214,7 +1217,7 @@
                 </li>
             </ul>
             
-            <button class="mobile-menu-cta" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/decouverte-maladie-chronique'});return false; closeMobileMenu();">
+            <button class="mobile-menu-cta" onclick="closeMobileMenu();" data-cal-namespace="hypnosejoffrey" data-cal-link="hypnosejoffrey/decouverte-maladie-chronique">
                 📅 Prendre Rendez-vous
             </button>
         </div>
@@ -1695,7 +1698,7 @@
                     en hypnothérapie dès aujourd'hui. Appel découverte gratuit de 30 minutes 
                     pour évaluer vos besoins et vérifier vos droits au remboursement.
                 </p>
-                <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/decouverte-maladie-chronique'});return false;" class="cta-button">
+                <a href="https://cal.com/hypnosejoffrey/decouverte-maladie-chronique" target="_blank" rel="noopener" data-cal-namespace="hypnosejoffrey" data-cal-link="hypnosejoffrey/decouverte-maladie-chronique" class="cta-button">
                     📅 Réserver ma Consultation Gratuite
                 </a>
                 <p style="font-size: 0.9em; margin-top: 20px; opacity: 0.9;">

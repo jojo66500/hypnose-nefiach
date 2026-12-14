@@ -107,9 +107,12 @@
     }
     </script>
     
-    <!-- Calendly Integration -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Cal.com Integration -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === "init") { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "hypnosejoffrey", { origin: "https://cal.com" });
+      Cal.ns.hypnosejoffrey("ui", { layout: "month_view" });
+    </script>
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -895,7 +898,7 @@
                 </li>
                 
                 <li class="nav-item">
-                    <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="cta-nav">
+                    <button onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="cta-nav">
                         📅 Réserver
                     </button>
                 </li>
@@ -961,7 +964,7 @@
                     <a href="#contact" class="mobile-nav-link">Contact</a>
                 </div>
                 <div class="mobile-nav-item">
-                    <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="mobile-nav-link" style="color: #5f9ea0; font-weight: bold;">📅 Réserver</a>
+                    <a href="" onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="mobile-nav-link" style="color: #5f9ea0; font-weight: bold;">📅 Réserver</a>
                 </div>
             </div>
         </div>
@@ -970,7 +973,7 @@
 <div class="urgency-banner">
   <div class="container">
     <span class="urgency-text">🔥 Créneaux d'urgence anxiété disponibles cette semaine</span>
-    <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/consultation-urgence'});return false;" class="urgency-cta">Réserver maintenant</a>
+    <a href="" onclick="openPaymentChoice('consultation-urgence-anxiete','consultation-urgence-anxiete-cabinet');return false;" class="urgency-cta">Réserver maintenant</a>
   </div>
 </div>
 
@@ -989,7 +992,7 @@
         Hypnose Ericksonienne • EMDR • TCC • Approche intégrative<br><br>
         <strong>📍 Mon cabinet se situe à Néfiach (66170) • 💻 Consultations Visio disponibles</strong>
       </p>
-      <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="cta-button">Libérez-vous de l'Anxiété</a>
+      <a href="" onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="cta-button">Libérez-vous de l'Anxiété</a>
     </div>
   </div>
 </section>
@@ -1469,21 +1472,21 @@
             <h4>🚨 Consultation d'Urgence</h4>
             <p><strong>Cette semaine</strong> • 1h30 • 90€</p>
             <p>Pour crises d'angoisse, attaques de panique sévères</p>
-            <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/consultation-urgence'});return false;" class="calendly-btn urgent-btn"> 🔥 RÉSERVER URGENCE - Cette semaine </button>
+            <button onclick="openPaymentChoice('consultation-urgence-anxiete','consultation-urgence-anxiete-cabinet');return false;" class="calendly-btn urgent-btn"> 🔥 RÉSERVER URGENCE - Cette semaine </button>
           </div>
 
           <div class="calendly-option primary">
             <h4>💙 Première Consultation</h4>
             <p><strong>Découverte</strong> • 1h30 • 80€</p>
             <p>Bilan complet + mini-séance d'hypnose + plan personnalisé</p>
-            <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="calendly-btn primary-btn"> 📅 RÉSERVER MA PREMIÈRE CONSULTATION </button>
+            <button onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="calendly-btn primary-btn"> 📅 RÉSERVER MA PREMIÈRE CONSULTATION </button>
           </div>
 
           <div class="calendly-option follow">
             <h4>🔄 Séance de Suivi</h4>
             <p><strong>Patients actuels</strong> • 1h • 60€</p>
             <p>Continuité de l'accompagnement en cours</p>
-            <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/seance-suivi'});return false;" class="calendly-btn follow-btn"> ⏰ RÉSERVER SÉANCE DE SUIVI </button>
+            <button onclick="openPaymentChoice('seance-suivi','seance-suivi-cabinet');return false;" class="calendly-btn follow-btn"> ⏰ RÉSERVER SÉANCE DE SUIVI </button>
           </div>
         </div>
 
@@ -1611,5 +1614,41 @@ loadScript(function(){
 });
 </script>
 
+
+    <!-- Panneau de choix du mode de règlement (Cal.com) -->
+    <div class="cal-choice-overlay" id="calChoiceOverlay" role="dialog" aria-modal="true" aria-label="Choisir le mode de règlement">
+        <div class="cal-choice-panel">
+            <button type="button" class="cal-choice-close" onclick="closePaymentChoice()" aria-label="Fermer">&times;</button>
+            <h4>Comment souhaitez-vous régler ?</h4>
+            <p>Payez en ligne maintenant, ou réglez au cabinet le jour de votre séance.</p>
+            <button type="button" class="cal-choice-option" id="calChoiceOnline" data-cal-namespace="hypnosejoffrey" data-cal-link="">💳 Payer maintenant par carte</button>
+            <button type="button" class="cal-choice-option" id="calChoiceCabinet" data-cal-namespace="hypnosejoffrey" data-cal-link="">🏥 Payer au cabinet</button>
+        </div>
+    </div>
+    <style>
+        .cal-choice-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 100000; padding: 20px; }
+        .cal-choice-overlay.open { display: flex; }
+        .cal-choice-panel { background: #fff; border-radius: 15px; max-width: 420px; width: 100%; padding: 30px 25px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); position: relative; box-sizing: border-box; }
+        .cal-choice-panel h4 { margin: 0 0 8px; font-size: 1.25em; color: #333; }
+        .cal-choice-panel p { margin: 0 0 10px; color: #666; }
+        .cal-choice-option { display: block; width: 100%; padding: 15px 20px; margin-top: 12px; border: 2px solid #5f9ea0; border-radius: 25px; background: #fff; color: #5f9ea0; font-weight: bold; font-size: 1em; cursor: pointer; transition: all 0.3s ease; box-sizing: border-box; }
+        .cal-choice-option:hover { background: #5f9ea0; color: #fff; }
+        .cal-choice-close { position: absolute; top: 8px; right: 14px; background: none; border: none; font-size: 1.7em; line-height: 1; cursor: pointer; color: #999; }
+    </style>
+    <script>
+        function openPaymentChoice(paidSlug, cabinetSlug) {
+            document.getElementById('calChoiceOnline').setAttribute('data-cal-link', 'hypnosejoffrey/' + paidSlug);
+            document.getElementById('calChoiceCabinet').setAttribute('data-cal-link', 'hypnosejoffrey/' + cabinetSlug);
+            document.getElementById('calChoiceOverlay').classList.add('open');
+        }
+        function closePaymentChoice() {
+            document.getElementById('calChoiceOverlay').classList.remove('open');
+        }
+        (function () {
+            var overlay = document.getElementById('calChoiceOverlay');
+            overlay.addEventListener('click', function (e) { if (e.target === overlay) closePaymentChoice(); });
+            document.querySelectorAll('.cal-choice-option').forEach(function (btn) { btn.addEventListener('click', closePaymentChoice); });
+        })();
+    </script>
 </body>
 </html>

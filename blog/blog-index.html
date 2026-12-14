@@ -18,9 +18,12 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.hypnosejoffrey.fr/blog/">
     
-    <!-- Calendly -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Cal.com Integration -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === "init") { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "hypnosejoffrey", { origin: "https://cal.com" });
+      Cal.ns.hypnosejoffrey("ui", { layout: "month_view" });
+    </script>
     
     <style>
         :root {
@@ -427,7 +430,7 @@
                     <a href="../index.html" class="nav-link">Accueil</a>
                     <a href="blog-index.html" class="nav-link">Blog</a>
                     <a href="../index.html#contact" class="nav-link">Contact</a>
-                    <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="nav-cta">Prendre RDV</a>
+                    <a href="" onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="nav-cta">Prendre RDV</a>
                 </div>
             </div>
         </div>
@@ -601,7 +604,7 @@
                     Les articles sont utiles, mais rien ne remplace un accompagnement sur-mesure. 
                     Réservez votre première consultation pour un bilan complet de votre situation.
                 </p>
-                <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/contact-hypnosejoffrey/premiere-consultation'});return false;" class="newsletter-cta">
+                <a href="" onclick="openPaymentChoice('premiere-consultation','premiere-consultation-cabinet');return false;" class="newsletter-cta">
                     📅 Réserver ma Consultation
                 </a>
                 <p style="margin-top: 20px; font-size: 0.9em; color: var(--text-gray);">
@@ -631,5 +634,41 @@
             </p>
         </div>
     </footer>
+
+    <!-- Panneau de choix du mode de règlement (Cal.com) -->
+    <div class="cal-choice-overlay" id="calChoiceOverlay" role="dialog" aria-modal="true" aria-label="Choisir le mode de règlement">
+        <div class="cal-choice-panel">
+            <button type="button" class="cal-choice-close" onclick="closePaymentChoice()" aria-label="Fermer">&times;</button>
+            <h4>Comment souhaitez-vous régler ?</h4>
+            <p>Payez en ligne maintenant, ou réglez au cabinet le jour de votre séance.</p>
+            <button type="button" class="cal-choice-option" id="calChoiceOnline" data-cal-namespace="hypnosejoffrey" data-cal-link="">💳 Payer maintenant par carte</button>
+            <button type="button" class="cal-choice-option" id="calChoiceCabinet" data-cal-namespace="hypnosejoffrey" data-cal-link="">🏥 Payer au cabinet</button>
+        </div>
+    </div>
+    <style>
+        .cal-choice-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 100000; padding: 20px; }
+        .cal-choice-overlay.open { display: flex; }
+        .cal-choice-panel { background: #fff; border-radius: 15px; max-width: 420px; width: 100%; padding: 30px 25px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); position: relative; box-sizing: border-box; }
+        .cal-choice-panel h4 { margin: 0 0 8px; font-size: 1.25em; color: #333; }
+        .cal-choice-panel p { margin: 0 0 10px; color: #666; }
+        .cal-choice-option { display: block; width: 100%; padding: 15px 20px; margin-top: 12px; border: 2px solid #5f9ea0; border-radius: 25px; background: #fff; color: #5f9ea0; font-weight: bold; font-size: 1em; cursor: pointer; transition: all 0.3s ease; box-sizing: border-box; }
+        .cal-choice-option:hover { background: #5f9ea0; color: #fff; }
+        .cal-choice-close { position: absolute; top: 8px; right: 14px; background: none; border: none; font-size: 1.7em; line-height: 1; cursor: pointer; color: #999; }
+    </style>
+    <script>
+        function openPaymentChoice(paidSlug, cabinetSlug) {
+            document.getElementById('calChoiceOnline').setAttribute('data-cal-link', 'hypnosejoffrey/' + paidSlug);
+            document.getElementById('calChoiceCabinet').setAttribute('data-cal-link', 'hypnosejoffrey/' + cabinetSlug);
+            document.getElementById('calChoiceOverlay').classList.add('open');
+        }
+        function closePaymentChoice() {
+            document.getElementById('calChoiceOverlay').classList.remove('open');
+        }
+        (function () {
+            var overlay = document.getElementById('calChoiceOverlay');
+            overlay.addEventListener('click', function (e) { if (e.target === overlay) closePaymentChoice(); });
+            document.querySelectorAll('.cal-choice-option').forEach(function (btn) { btn.addEventListener('click', closePaymentChoice); });
+        })();
+    </script>
 </body>
 </html>
