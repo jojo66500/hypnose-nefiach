@@ -809,6 +809,17 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+      try {
+        if (localStorage.getItem('consentement-cookies') === 'accepte') {
+          gtag('consent', 'update', { 'analytics_storage': 'granted' });
+        }
+      } catch (e) {}
       gtag('config', 'G-PP3LLG5B6Z');
     </script>
 </head>
@@ -1665,6 +1676,46 @@ loadScript(function(){
             overlay.addEventListener('click', function (e) { if (e.target === overlay) closePaymentChoice(); });
             document.querySelectorAll('.cal-choice-option').forEach(function (btn) { btn.addEventListener('click', closePaymentChoice); });
         })();
+    </script>
+
+    <!-- Bannière de consentement cookies -->
+    <style>
+      #cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;background:#ffffff;color:#243024;border:1px solid #cfd8cf;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px 18px;display:none;max-width:860px;margin:0 auto;font-family:inherit}
+      #cc-banner p{margin:0 0 12px;font-size:.92rem;line-height:1.5}
+      #cc-banner a{color:#2e7d32;text-decoration:underline}
+      #cc-banner .cc-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+      #cc-banner button{cursor:pointer;border-radius:8px;padding:9px 18px;font-size:.92rem;border:1px solid #2e7d32}
+      #cc-refuser{background:#ffffff;color:#2e7d32}
+      #cc-accepter{background:#2e7d32;color:#ffffff}
+    </style>
+    <div id="cc-banner" role="dialog" aria-label="Consentement aux cookies">
+      <p>Ce site utilise des cookies de mesure d'audience (Google Analytics) pour comprendre comment il est visité et l'améliorer. Vous pouvez accepter ou refuser : votre choix est conservé 6 mois. <a href="rgpd.html">En savoir plus</a></p>
+      <div class="cc-actions">
+        <button id="cc-refuser" type="button">Tout refuser</button>
+        <button id="cc-accepter" type="button">Tout accepter</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var choix = null;
+        try { choix = localStorage.getItem('consentement-cookies'); } catch (e) {}
+        if (choix) return;
+        var b = document.getElementById('cc-banner');
+        if (!b) return;
+        b.style.display = 'block';
+        function enregistrer(valeur) {
+          try {
+            localStorage.setItem('consentement-cookies', valeur);
+            localStorage.setItem('consentement-cookies-date', new Date().toISOString());
+          } catch (e) {}
+          if (valeur === 'accepte' && typeof gtag !== 'undefined') {
+            gtag('consent', 'update', { 'analytics_storage': 'granted' });
+          }
+          b.style.display = 'none';
+        }
+        document.getElementById('cc-accepter').addEventListener('click', function () { enregistrer('accepte'); });
+        document.getElementById('cc-refuser').addEventListener('click', function () { enregistrer('refuse'); });
+      })();
     </script>
 </body>
 </html>
