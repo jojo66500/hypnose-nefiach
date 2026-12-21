@@ -44,28 +44,12 @@
         // Vérifier si une redirection est nécessaire
         if (redirections[currentPath]) {
             const newUrl = redirections[currentPath];
-            
-            // Redirection 301 simulée (via JavaScript)
-            if (history.replaceState) {
-                history.replaceState(null, null, newUrl);
-                
-                // Si c'est une ancre, faire défiler vers la section
-                if (newUrl.includes('#')) {
-                    const targetId = newUrl.split('#')[1];
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        setTimeout(() => {
-                            targetElement.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }, 100);
-                    }
-                }
-            } else {
-                // Fallback pour anciens navigateurs
-                window.location.href = newUrl;
-            }
+
+            // Redirection réelle (chargement de la page cible, sans garder
+            // l'ancienne adresse dans l'historique). Chargé par 404.html :
+            // GitHub Pages sert cette page pour toute adresse inconnue,
+            // donc pour les anciennes adresses de la table ci-dessus.
+            window.location.replace(newUrl);
         }
     }
     
