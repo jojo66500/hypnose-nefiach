@@ -1,0 +1,32 @@
+name: Contrôle hebdomadaire du site
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Lancer le contrôle
+        id: controle
+        run: python3 scripts/controle.py
+        continue-on-error: true
+      - name: Publier le rapport
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-controle
+          path: rapport-controle.md
+      - name: Ouvrir un ticket si problème
+        if: steps.controle.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Contrôle hebdo du site : problèmes détectés ($(date +%d/%m/%Y))" --body-file rapport-controle.md
