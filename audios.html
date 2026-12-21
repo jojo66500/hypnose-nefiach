@@ -805,11 +805,7 @@
 
     <!-- Scripts Analytics -->
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Google Analytics 4 - À configurer avec votre ID
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'GA_MEASUREMENT_ID'); // À remplacer
+        // Suivi des interactions — utilise la balise Google Analytics présente dans l'en-tête de la page.
 
         // Fonction de tracking des conversions
         function trackConversion(eventName, value) {
